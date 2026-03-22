@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tour Hàn Quốc - TravelGo</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome Icons -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="thailand.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav
+      class="navbar navbar-expand-lg fixed-top"
+      style="
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid #e9ecef;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      "
+    >
+      <div class="container-lg">
+        <a
+          class="navbar-brand fw-bold"
+          href="index.html"
+          style="font-size: 1.3rem; color: #0084ff"
+        >
+          <i class="fas fa-plane"></i> TravelGo
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          style="border: none"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto gap-1">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html" style="color: #333"
+                >Trang chủ</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                href="#"
+                style="color: #0084ff; font-weight: 500"
+                >Tour</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="ks.html" style="color: #333"
+                >Khách sạn</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="vemaybay.html" style="color: #333"
+                >Vé máy bay</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="login.html" style="color: #333"
+                >Đăng nhập</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <img
+        src="https://images.pexels.com/photos/2507007/pexels-photo-2507007.jpeg"
+        alt="Hàn Quốc"
+        class="hero-img"
+      />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Tour Du Lịch Hàn Quốc</h1>
+        <p>Khám phá Seoul sôi động, K-pop, công nghệ và ẩm thực tuyệt vời</p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container-lg py-5">
+      <!-- Tour Overview -->
+      <section class="tour-overview mb-5">
+        <div class="row g-4">
+          <div class="col-md-8">
+            <h2 class="section-title">Seoul - Jeju - Busan - 6 Ngày 5 Đêm</h2>
+            <p class="tour-description">
+              Hành trình khám phá những điểm tham quan nổi tiếng nhất của Hàn
+              Quốc. Từ Seoul hiện đại với tháp Namsan và Lăng Deoksugung cổ
+              kính, đến hòn đảo Jeju đẹp như mơ, và cảng Busan năng động. Tour
+              này là lựa chọn hoàn hảo cho những ai yêu K-pop và văn hóa Hàn.
+            </p>
+
+            <!-- Quick Info -->
+            <div class="tour-info">
+              <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <span><strong>Thời gian:</strong> 6 ngày 5 đêm</span>
+              </div>
+              <div class="info-item">
+                <i class="fas fa-calendar"></i>
+                <span><strong>Khởi hành:</strong> Hàng tuần</span>
+              </div>
+              <div class="info-item">
+                <i class="fas fa-users"></i>
+                <span><strong>Nhóm:</strong> 10-20 người</span>
+              </div>
+              <div class="info-item">
+                <i class="fas fa-passport"></i>
+                <span><strong>Visa:</strong> Miễn visa 90 ngày</span>
+              </div>
+            </div>
+
+            <!-- Itinerary -->
+            <div class="itinerary mt-5">
+              <h3 class="subsection-title">Lịch Trình Chi Tiết</h3>
+
+              <div class="itinerary-item">
+                <div class="day-badge">Ngày 1</div>
+                <h4>TP.HCM → Seoul</h4>
+                <p>
+                  Khởi hành từ TP.HCM. Đến Seoul, nhận phòng khách sạn. Tối thả
+                  dạo Myeongdong khu mua sắm đông đúc.
+                </p>
+              </div>
+
+              <div class="itinerary-item">
+                <div class="day-badge">Ngày 2</div>
+                <h4>Khám Phá Seoul</h4>
+                <p>
+                  Cung điện Gyeongbokgung, Tháp Namsan, Bukchon Hanok Village.
+                  Thưởng thức ẩm thực K-food tại chợ Kwangjang.
+                </p>
+              </div>
+
+              <div class="itinerary-item">
+                <div class="day-badge">Ngày 3</div>
+                <h4>Seoul → Jeju</h4>
+                <p>
+                  Bay đến hòn đảo Jeju. Thăm Choekhwasan, Teddy Bear Museum. Tối
+                  tự do khám phá thành phố Jeju.
+                </p>
+              </div>
+
+              <div class="itinerary-item">
+                <div class="day-badge">Ngày 4</div>
+                <h4>Khám Phá Jeju</h4>
+                <p>
+                  Núi Hallasan, Đảo Udo tuyệt đẹp. Bãi biển Hyeopjae, Thác
+                  Cheonjiyeon. Trải nghiệm máy sấy tóc nước nóng.
+                </p>
+              </div>
+
+              <div class="itinerary-item">
+                <div class="day-badge">Ngày 5</div>
+                <h4>Jeju → Busan</h4>
+                <p>
+                  Bay đến cảng Busan. Thăm Cầu Gwangandaegyo, Bãi biển Haeundae,
+                  Chợ cá Jagalchi.
+                </p>
+              </div>
+
+              <div class="itinerary-item">
+                <div class="day-badge">Ngày 6</div>
+                <h4>Busan → TP.HCM</h4>
+                <p>
+                  Tự do mua sắm quà lưu niệm. Chiều bay về TP.HCM. Kết thúc
+                  chuyến du lịch tuyệt vời.
+                </p>
+              </div>
+            </div>
+
+            <!-- Highlights -->
+            <div class="highlights mt-5">
+              <h3 class="subsection-title">Điểm Nổi Bật</h3>
+              <div class="highlight-list">
+                <div class="highlight-item">
+                  <i class="fas fa-check-circle"></i>
+                  <span>Seoul - Thành phố hiện đại với tháp Namsan</span>
+                </div>
+                <div class="highlight-item">
+                  <i class="fas fa-check-circle"></i>
+                  <span
+                    >K-pop - Tham quan khu SM Town, công ty entertainment</span
+                  >
+                </div>
+                <div class="highlight-item">
+                  <i class="fas fa-check-circle"></i>
+                  <span>Jeju Island - Hòn đảo thiên đường</span>
+                </div>
+                <div class="highlight-item">
+                  <i class="fas fa-check-circle"></i>
+                  <span>Ẩm thực Hàn - Bibimbap, Korean BBQ, mỳ ramen</span>
+                </div>
+                <div class="highlight-item">
+                  <i class="fas fa-check-circle"></i>
+                  <span>Cầu Gwangandaeggi - Cảnh hoàng hôn tuyệt đẹp</span>
+                </div>
+                <div class="highlight-item">
+                  <i class="fas fa-check-circle"></i>
+                  <span
+                    >Mua sắm Myeongdong - Thời trang và mỹ phẩm K-beauty</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <div class="col-md-4">
+            <div class="price-card">
+              <div class="price-header">
+                <h3>Giá Tour</h3>
+              </div>
+
+              <div class="price-section">
+                <p class="price-label">Từ người thứ 1-2:</p>
+                <p class="price-main">19.990.000 VNĐ</p>
+              </div>
+
+              <div class="price-section">
+                <p class="price-label">Từ người thứ 3+:</p>
+                <p class="price-secondary">17.990.000 VNĐ</p>
+              </div>
+
+              <div class="price-note">
+                <p>
+                  <small
+                    ><i class="fas fa-info-circle"></i> Giá bao gồm vé máy bay,
+                    khách sạn, ăn sáng, tham quan</small
+                  >
+                </p>
+              </div>
+
+              <button class="btn-book" onclick="bookTour()">
+                <i class="fas fa-shopping-cart"></i> Đặt Tour Ngay
+              </button>
+
+              <button class="btn-contact" onclick="contactUs()">
+                <i class="fas fa-phone"></i> Tư Vấn Miễn Phí
+              </button>
+
+              <div class="contact-info">
+                <p><strong>Hotline:</strong> 1900 8888</p>
+                <p><strong>Email:</strong> info@travelgo.vn</p>
+              </div>
+            </div>
+
+            <!-- Tour Includes -->
+            <div class="includes-card mt-4">
+              <h4 class="card-title">Tour Bao Gồm</h4>
+              <ul class="includes-list">
+                <li><i class="fas fa-check"></i> Vé máy bay khứ hồi</li>
+                <li><i class="fas fa-check"></i> Khách sạn 4 sao</li>
+                <li><i class="fas fa-check"></i> Ăn sáng hàng ngày</li>
+                <li><i class="fas fa-check"></i> Vé tham quan</li>
+                <li><i class="fas fa-check"></i> Hướng dẫn viên tiếng Việt</li>
+                <li><i class="fas fa-check"></i> Bảo hiểm du lịch</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      function bookTour() {
+        alert(
+          "🎉 Cảm ơn bạn! Đội ngũ TravelGo sẽ liên hệ với bạn để xác nhận đặt tour.\n\nHotline: 1900 8888",
+        );
+      }
+
+      function contactUs() {
+        alert(
+          "📞 Liên hệ ngay!\n\nHotline: 1900 8888\nEmail: info@travelgo.vn\n\nChúng tôi sẵn sàng tư vấn cho bạn!",
+        );
+      }
+    </script>
+
+    <!-- Footer -->
+    <footer
+      style="
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        color: #fff;
+        padding: 30px 0 20px;
+        margin-top: 40px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      "
+    >
+      <div class="container-lg">
+        <div class="row g-4 mb-5">
+          <!-- Về TravelGo -->
+          <div class="col-md-3">
+            <h5 class="fw-bold mb-3" style="color: #00d4ff">
+              <i class="fas fa-plane"></i> TravelGo
+            </h5>
+            <p style="font-size: 0.9rem; line-height: 1.8; color: #bbb">
+              Nền tảng đặt tour, vé máy bay và khách sạn uy tín hàng đầu Việt
+              Nam. Hơn 10 năm phục vụ hành khách.
+            </p>
+            <div style="display: flex; gap: 15px; margin-top: 15px">
+              <a
+                href="#"
+                style="color: #00d4ff; font-size: 1.2rem; transition: 0.3s"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a
+                href="#"
+                style="color: #00d4ff; font-size: 1.2rem; transition: 0.3s"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a
+                href="#"
+                style="color: #00d4ff; font-size: 1.2rem; transition: 0.3s"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a
+                href="#"
+                style="color: #00d4ff; font-size: 1.2rem; transition: 0.3s"
+                ><i class="fab fa-youtube"></i
+              ></a>
+            </div>
+          </div>
+
+          <!-- Dịch vụ -->
+          <div class="col-md-3">
+            <h6 class="fw-bold mb-3" style="color: #00d4ff">DỊCH VỤ</h6>
+            <ul style="list-style: none; padding: 0; font-size: 0.9rem">
+              <li style="margin-bottom: 10px">
+                <a
+                  href="tour.html"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Đặt Tour</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a
+                  href="vemaybay.html"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Vé Máy Bay</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a
+                  href="ks.html"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Khách Sạn</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a
+                  href="#"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Combo Du Lịch</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Hỗ trợ -->
+          <div class="col-md-3">
+            <h6 class="fw-bold mb-3" style="color: #00d4ff">HỖ TRỢ</h6>
+            <ul style="list-style: none; padding: 0; font-size: 0.9rem">
+              <li style="margin-bottom: 10px">
+                <a
+                  href="#"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Liên hệ</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a
+                  href="#"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Câu hỏi thường gặp</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a
+                  href="#"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Chính sách bảo mật</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a
+                  href="#"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Điều khoản sử dụng</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Liên hệ -->
+          <div class="col-md-3">
+            <h6 class="fw-bold mb-3" style="color: #00d4ff">LIÊN HỆ</h6>
+            <p style="font-size: 0.9rem; color: #bbb; margin-bottom: 8px">
+              <i
+                class="fas fa-phone"
+                style="color: #00d4ff; margin-right: 8px"
+              ></i>
+              1900 8888
+            </p>
+            <p style="font-size: 0.9rem; color: #bbb; margin-bottom: 8px">
+              <i
+                class="fas fa-envelope"
+                style="color: #00d4ff; margin-right: 8px"
+              ></i>
+              info@travelgo.vn
+            </p>
+            <p style="font-size: 0.9rem; color: #bbb">
+              <i
+                class="fas fa-map-marker-alt"
+                style="color: #00d4ff; margin-right: 8px"
+              ></i>
+              TP.HCM, Việt Nam
+            </p>
+          </div>
+        </div>
+
+        <hr style="border-color: rgba(255, 255, 255, 0.1)" />
+
+        <!-- Bottom Footer -->
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-top: 20px;
+            font-size: 0.85rem;
+            color: #999;
+          "
+        >
+          <p style="margin: 0">© 2024 TravelGo. All rights reserved.</p>
+          <p style="margin: 0">
+            Made with <i class="fas fa-heart" style="color: #ff6b6b"></i> by
+            Hồng Ánh
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

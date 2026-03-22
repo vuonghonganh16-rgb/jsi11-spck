@@ -1,0 +1,385 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
+    "Cantarell", sans-serif;
+  background: #f5f7fa;
+  color: #333;
+}
+
+/* Navbar */
+.navbar {
+  background: white !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 12px 0 !important;
+}
+
+.navbar-brand {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: #0084ff !important;
+}
+
+.nav-link {
+  color: #666 !important;
+  font-weight: 500;
+  transition: color 0.3s;
+  margin: 0 8px;
+}
+
+.nav-link:hover {
+  color: #0084ff !important;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  overflow: hidden;
+  margin-top: 64px;
+}
+
+.hero-img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  top: 0;
+  left: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.hero-content p {
+  font-size: 20px;
+  opacity: 0.95;
+}
+
+/* Section Title */
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0084ff;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+.subsection-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0084ff;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+/* Tour Description */
+.tour-description {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #555;
+  margin-bottom: 24px;
+}
+
+/* Tour Info */
+.tour-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding: 24px;
+  background: #f9fbfc;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.info-item i {
+  font-size: 20px;
+  color: #0084ff;
+}
+
+.info-item span {
+  font-size: 14px;
+  color: #555;
+}
+
+/* Itinerary */
+.itinerary {
+  margin-top: 32px;
+}
+
+.itinerary-item {
+  padding: 20px;
+  background: white;
+  border-left: 4px solid #0084ff;
+  margin-bottom: 16px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.day-badge {
+  display: inline-block;
+  background: #0084ff;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.itinerary-item h4 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #0084ff;
+  margin-bottom: 8px;
+}
+
+.itinerary-item p {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Highlights */
+.highlights {
+  margin-top: 32px;
+}
+
+.highlight-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  background: #f9fbfc;
+  border-radius: 6px;
+}
+
+.highlight-item i {
+  color: #ff6b00;
+  font-size: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.highlight-item span {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Price Card */
+.price-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.price-header {
+  background: linear-gradient(135deg, #0084ff 0%, #0066cc 100%);
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.price-header h3 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.price-section {
+  padding: 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.price-label {
+  font-size: 13px;
+  color: #999;
+  margin-bottom: 8px;
+}
+
+.price-main {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ff6b00;
+  margin: 0;
+}
+
+.price-secondary {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0084ff;
+  margin: 0;
+}
+
+.price-note {
+  padding: 16px 20px;
+  background: #f5f7fa;
+  font-size: 12px;
+  color: #666;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.price-note i {
+  color: #0084ff;
+  margin-right: 6px;
+}
+
+/* Buttons */
+.btn-book {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #0084ff 0%, #0066cc 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0, 132, 255, 0.2);
+}
+
+.btn-book:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 132, 255, 0.3);
+}
+
+.btn-contact {
+  width: 100%;
+  padding: 14px;
+  background: #f5f7fa;
+  color: #0084ff;
+  border: 2px solid #0084ff;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-contact:hover {
+  background: #0084ff;
+  color: white;
+}
+
+/* Contact Info */
+.contact-info {
+  padding: 16px 20px;
+  background: #f9fbfc;
+  border-radius: 0 0 8px 8px;
+  font-size: 13px;
+  color: #666;
+}
+
+.contact-info p {
+  margin: 8px 0;
+}
+
+/* Includes Card */
+.includes-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  padding: 24px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #0084ff;
+  margin-bottom: 16px;
+}
+
+.includes-list {
+  list-style: none;
+  padding: 0;
+}
+
+.includes-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  color: #555;
+  font-size: 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.includes-list li:last-child {
+  border-bottom: none;
+}
+
+.includes-list i {
+  color: #ff6b00;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 32px;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+  }
+
+  .section-title {
+    font-size: 24px;
+  }
+
+  .tour-info {
+    grid-template-columns: 1fr;
+  }
+
+  .highlight-list {
+    grid-template-columns: 1fr;
+  }
+
+  .price-main {
+    font-size: 24px;
+  }
+}

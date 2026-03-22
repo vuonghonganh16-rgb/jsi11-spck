@@ -1,0 +1,21 @@
+[
+    {
+      "from": "TPHCM",
+      "to": "Hà Nội",
+      "time": "08:00",
+      "price": 1500000
+    },
+    {
+      "from": "TPHCM",
+      "to": "Hà Nội",
+      "time": "14:30",
+      "price": 1800000
+    },
+    {
+      "from": "Đà Nẵng",
+      "to": "Hà Nội",
+      "time": "09:15",
+      "price": 1200000
+    }
+  ]
+  

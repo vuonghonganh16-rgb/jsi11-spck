@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đặt Vé Máy Bay - TravelGo</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome Icons -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="vemaybay.css" />
+
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+      }
+      main {
+        flex: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- Navigation -->
+      <nav
+        class="navbar navbar-expand-lg fixed-top"
+        style="
+          background: rgba(255, 255, 255, 0.95);
+          backdrop-filter: blur(10px);
+          border-bottom: 1px solid #e9ecef;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        "
+      >
+        <div class="container-lg">
+          <a
+            class="navbar-brand fw-bold"
+            href="index.html"
+            style="font-size: 1.3rem; color: #0084ff"
+          >
+            <i class="fas fa-plane"></i> TravelGo
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            style="border: none"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto gap-1">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html" style="color: #333"
+                  >Trang chủ</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="tour.html" style="color: #333"
+                  >Tour</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="ks.html" style="color: #333"
+                  >Khách sạn</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link active"
+                  href="vemaybay.html"
+                  style="color: #0084ff; font-weight: 500"
+                  >Vé máy bay</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="login.html" style="color: #333"
+                  >Đăng nhập</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <div style="padding-top: 64px"></div>
+
+      <h1><i class="fas fa-plane-departure"></i> ĐẶT VÉ MÁY BAY</h1>
+
+      <div class="search-box">
+        <input id="from" type="text" placeholder="Nơi khởi hành (VD: TPHCM)" />
+        <input id="to" type="text" placeholder="Nơi đến (VD: Hà Nội)" />
+        <input type="date" id="date" />
+        <button onclick="searchFlight()">
+          <i class="fas fa-search"></i> Tìm chuyến bay
+        </button>
+      </div>
+
+      <div id="result"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      style="
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        color: #fff;
+        padding: 20px 0 15px;
+        margin: 80px 0 0 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        width: 100%;
+      "
+    >
+      <div style="max-width: 1200px; margin: 0 auto; padding: 0 15px">
+        <div class="row g-2 mb-2">
+          <!-- Về TravelGo -->
+          <div class="col-md-3">
+            <h6 class="fw-bold mb-2" style="color: #00d4ff; font-size: 0.95rem">
+              <i class="fas fa-plane"></i> TravelGo
+            </h6>
+            <p
+              style="
+                font-size: 0.85rem;
+                line-height: 1.6;
+                color: #bbb;
+                margin-bottom: 8px;
+              "
+            >
+              Nền tảng đặt tour, vé máy bay và khách sạn uy tín hàng đầu Việt
+              Nam. Hơn 10 năm phục vụ hành khách.
+            </p>
+            <div style="display: flex; gap: 12px; margin-top: 8px">
+              <a
+                href="#"
+                style="color: #00d4ff; font-size: 1rem; transition: 0.3s"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a
+                href="#"
+                style="color: #00d4ff; font-size: 1rem; transition: 0.3s"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a
+                href="#"
+                style="color: #00d4ff; font-size: 1rem; transition: 0.3s"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a
+                href="#"
+                style="color: #00d4ff; font-size: 1rem; transition: 0.3s"
+                ><i class="fab fa-youtube"></i
+              ></a>
+            </div>
+          </div>
+
+          <!-- Dịch vụ -->
+          <div class="col-md-3">
+            <h6 class="fw-bold mb-2" style="color: #00d4ff; font-size: 0.95rem">
+              DỊCH VỤ
+            </h6>
+            <ul style="list-style: none; padding: 0; font-size: 0.85rem">
+              <li style="margin-bottom: 6px">
+                <a
+                  href="tour.html"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Đặt Tour</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a
+                  href="vemaybay.html"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Vé Máy Bay</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a
+                  href="ks.html"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Khách Sạn</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a
+                  href="#"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Combo Du Lịch</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Hỗ trợ -->
+          <div class="col-md-3">
+            <h6 class="fw-bold mb-2" style="color: #00d4ff; font-size: 0.95rem">
+              HỖ TRỢ
+            </h6>
+            <ul style="list-style: none; padding: 0; font-size: 0.85rem">
+              <li style="margin-bottom: 6px">
+                <a
+                  href="#"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Liên hệ</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a
+                  href="#"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Câu hỏi thường gặp</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a
+                  href="#"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Chính sách bảo mật</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a
+                  href="#"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Điều khoản sử dụng</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Liên hệ -->
+          <div class="col-md-3">
+            <h6 class="fw-bold mb-2" style="color: #00d4ff; font-size: 0.95rem">
+              LIÊN HỆ
+            </h6>
+            <p style="font-size: 0.85rem; color: #bbb; margin-bottom: 6px">
+              <i
+                class="fas fa-phone"
+                style="color: #00d4ff; margin-right: 6px"
+              ></i>
+              1900 8888
+            </p>
+            <p style="font-size: 0.85rem; color: #bbb; margin-bottom: 6px">
+              <i
+                class="fas fa-envelope"
+                style="color: #00d4ff; margin-right: 6px"
+              ></i>
+              info@travelgo.vn
+            </p>
+            <p style="font-size: 0.85rem; color: #bbb; margin-bottom: 0">
+              <i
+                class="fas fa-map-marker-alt"
+                style="color: #00d4ff; margin-right: 6px"
+              ></i>
+              TP.HCM, Việt Nam
+            </p>
+          </div>
+        </div>
+
+        <hr style="border-color: rgba(255, 255, 255, 0.1); margin: 12px 0" />
+
+        <!-- Bottom Footer -->
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-top: 12px;
+            font-size: 0.8rem;
+            color: #999;
+          "
+        >
+          <p style="margin: 0">© 2024 TravelGo. All rights reserved.</p>
+          <p style="margin: 0">
+            Made with <i class="fas fa-heart" style="color: #ff6b6b"></i> by
+            Hồng Ánh
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Flight Search Script -->
+    <script src="vemaybay.js"></script>
+  </body>
+</html>

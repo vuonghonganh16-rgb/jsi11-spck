@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng Nhập / Đăng Ký - TravelGo</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome Icons -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+          "Ubuntu", "Cantarell", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #667eea 0%,
+          #764ba2 50%,
+          #f093fb 100%
+        );
+        background-size: 400% 400%;
+        animation: gradientBG 15s ease infinite;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+      }
+
+      main {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      @keyframes gradientBG {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .auth-container {
+        background: white;
+        border-radius: 16px;
+        width: 100%;
+        max-width: 450px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+      }
+
+      .auth-header {
+        background: linear-gradient(135deg, #0084ff 0%, #0066cc 100%);
+        color: white;
+        padding: 40px 30px 30px;
+        text-align: center;
+      }
+
+      .auth-header h1 {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        letter-spacing: -0.5px;
+      }
+
+      .auth-header p {
+        opacity: 0.9;
+        font-size: 14px;
+      }
+
+      .tabs {
+        display: flex;
+        border-bottom: 2px solid #f0f0f0;
+      }
+
+      .tab-btn {
+        flex: 1;
+        padding: 16px;
+        background: white;
+        border: none;
+        font-size: 14px;
+        font-weight: 600;
+        color: #999;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .tab-btn.active {
+        color: #0084ff;
+        border-bottom: 3px solid #0084ff;
+        margin-bottom: -2px;
+      }
+
+      .tab-content {
+        padding: 32px;
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+        animation: slideIn 0.3s ease;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .form-group {
+        margin-bottom: 18px;
+      }
+
+      .form-group label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 2px solid #f0f0f0;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: inherit;
+        transition: all 0.3s;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: #0084ff;
+        box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.1);
+        background: #f9fbfc;
+      }
+
+      .form-group input.error {
+        border-color: #ff6b6b;
+        background: #fff5f5;
+      }
+
+      .error-message {
+        color: #ff6b6b;
+        font-size: 12px;
+        margin-top: 4px;
+        display: none;
+      }
+
+      .error-message.show {
+        display: block;
+      }
+
+      .password-group {
+        position: relative;
+      }
+
+      .toggle-password {
+        position: absolute;
+        right: 14px;
+        top: 38px;
+        cursor: pointer;
+        color: #999;
+        transition: color 0.3s;
+        font-size: 16px;
+      }
+
+      .toggle-password:hover {
+        color: #0084ff;
+      }
+
+      .btn-auth {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #0084ff 0%, #0066cc 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 12px rgba(0, 132, 255, 0.2);
+        margin-top: 12px;
+      }
+
+      .btn-auth:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 132, 255, 0.3);
+      }
+
+      .btn-auth:active {
+        transform: translateY(0);
+      }
+
+      .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+
+      .checkbox-group input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+      }
+
+      .checkbox-group label {
+        margin: 0;
+        font-size: 13px;
+        color: #666;
+        cursor: pointer;
+        text-transform: none;
+        letter-spacing: normal;
+        font-weight: 400;
+      }
+
+      .forgot-link {
+        text-align: right;
+        margin-top: -8px;
+        margin-bottom: 16px;
+      }
+
+      .forgot-link a {
+        color: #0084ff;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        transition: color 0.3s;
+      }
+
+      .forgot-link a:hover {
+        color: #0066cc;
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        margin: 24px 0;
+        gap: 12px;
+        color: #999;
+        font-size: 12px;
+      }
+
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #f0f0f0;
+      }
+
+      .social-login {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .social-btn {
+        padding: 10px;
+        border: 2px solid #f0f0f0;
+        background: white;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 14px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: #333;
+      }
+
+      .social-btn:hover {
+        border-color: #0084ff;
+        color: #0084ff;
+        background: #f9fbfc;
+      }
+
+      .auth-footer {
+        text-align: center;
+        padding: 0 32px 24px;
+        color: #666;
+        font-size: 13px;
+      }
+
+      .auth-footer a {
+        color: #0084ff;
+        text-decoration: none;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .auth-footer a:hover {
+        text-decoration: underline;
+      }
+
+      .back-home {
+        text-align: center;
+        margin-top: 24px;
+      }
+
+      .back-home a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 10px 16px;
+        border-radius: 6px;
+      }
+
+      .back-home a:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateX(-4px);
+      }
+
+      .success-message {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        color: white;
+        padding: 16px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        display: none;
+      }
+
+      .success-message.show {
+        display: block;
+        animation: slideIn 0.3s ease;
+      }
+
+      @media (max-width: 480px) {
+        .auth-container {
+          max-width: 100%;
+          border-radius: 12px;
+        }
+
+        .auth-header {
+          padding: 30px 20px 20px;
+        }
+
+        .auth-header h1 {
+          font-size: 28px;
+        }
+
+        .tab-content {
+          padding: 24px;
+        }
+
+        .social-login {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="auth-container">
+        <div class="auth-header">
+          <h1><i class="fas fa-plane"></i> TravelGo</h1>
+          <p>Bắt đầu hành trình của bạn ngay hôm nay</p>
+        </div>
+
+        <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('login')">
+          <i class="fas fa-sign-in-alt"></i> Đăng Nhập
+        </button>
+        <button class="tab-btn" onclick="switchTab('register')">
+          <i class="fas fa-user-plus"></i> Đăng Ký
+        </button>
+      </div>
+
+      <!-- Login Tab -->
+      <div id="login" class="tab-content active">
+        <div class="success-message" id="login-success">
+          <i class="fas fa-check-circle"></i> Đăng nhập thành công! Đang chuyển
+          hướng...
+        </div>
+
+        <div class="form-group">
+          <label for="login-email">Email hoặc Tên đăng nhập</label>
+          <input
+            type="text"
+            id="login-email"
+            placeholder="Nhập email hoặc tên đăng nhập"
+          />
+          <div class="error-message" id="login-email-error"></div>
+        </div>
+
+        <div class="form-group password-group">
+          <label for="login-pass">Mật khẩu</label>
+          <input type="password" id="login-pass" placeholder="Nhập mật khẩu" />
+          <i
+            class="fas fa-eye toggle-password"
+            id="toggle-login-pass"
+            onclick="togglePassword('login-pass')"
+          ></i>
+          <div class="error-message" id="login-pass-error"></div>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="login-remember" />
+          <label for="login-remember">Ghi nhớ tôi</label>
+        </div>
+
+        <div class="forgot-link">
+          <a href="#"><i class="fas fa-lock"></i> Quên mật khẩu?</a>
+        </div>
+
+        <button class="btn-auth" onclick="handleLogin()">
+          <i class="fas fa-sign-in-alt"></i> Đăng Nhập
+        </button>
+
+        <div class="divider">HOẶC</div>
+
+        <div class="social-login">
+          <button class="social-btn" onclick="socialLogin('google')">
+            <i class="fab fa-google"></i> Google
+          </button>
+          <button class="social-btn" onclick="socialLogin('facebook')">
+            <i class="fab fa-facebook"></i> Facebook
+          </button>
+        </div>
+      </div>
+
+      <!-- Register Tab -->
+      <div id="register" class="tab-content">
+        <div class="success-message" id="register-success">
+          <i class="fas fa-check-circle"></i> Đăng ký thành công! Vui lòng đăng
+          nhập.
+        </div>
+
+        <div class="form-group">
+          <label for="reg-name">Họ và Tên</label>
+          <input
+            type="text"
+            id="reg-name"
+            placeholder="Nhập họ và tên đầy đủ"
+          />
+          <div class="error-message" id="reg-name-error"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" placeholder="Nhập địa chỉ email" />
+          <div class="error-message" id="reg-email-error"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-phone">Số điện thoại</label>
+          <input type="tel" id="reg-phone" placeholder="Nhập số điện thoại" />
+          <div class="error-message" id="reg-phone-error"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-username">Tên đăng nhập</label>
+          <input
+            type="text"
+            id="reg-username"
+            placeholder="Tạo tên đăng nhập (6+ ký tự)"
+          />
+          <div class="error-message" id="reg-username-error"></div>
+        </div>
+
+        <div class="form-group password-group">
+          <label for="reg-pass">Mật khẩu</label>
+          <input
+            type="password"
+            id="reg-pass"
+            placeholder="Tạo mật khẩu (8+ ký tự, kể cả số và chữ)"
+          />
+          <i
+            class="fas fa-eye toggle-password"
+            id="toggle-reg-pass"
+            onclick="togglePassword('reg-pass')"
+          ></i>
+          <div class="error-message" id="reg-pass-error"></div>
+        </div>
+
+        <div class="form-group password-group">
+          <label for="reg-confirm">Xác nhận mật khẩu</label>
+          <input
+            type="password"
+            id="reg-confirm"
+            placeholder="Xác nhận mật khẩu"
+          />
+          <i
+            class="fas fa-eye toggle-password"
+            id="toggle-reg-confirm"
+            onclick="togglePassword('reg-confirm')"
+          ></i>
+          <div class="error-message" id="reg-confirm-error"></div>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="reg-terms" />
+          <label for="reg-terms">
+            Tôi đồng ý với <a style="color: #0084ff">Điều khoản dịch vụ</a> và
+            <a style="color: #0084ff">Chính sách bảo mật</a>
+          </label>
+        </div>
+
+        <button class="btn-auth" onclick="handleRegister()">
+          <i class="fas fa-user-plus"></i> Đăng Ký
+        </button>
+      </div>
+
+      <div class="auth-footer">
+        <p style="margin-bottom: 0">
+          Chúng tôi cam kết bảo vệ thông tin cá nhân của bạn
+        </p>
+      </div>
+    </main>
+
+    <div class="back-home">
+      <a href="index.html">
+        <i class="fas fa-arrow-left"></i> Quay lại trang chủ
+      </a>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Tab switching
+      function switchTab(tabName) {
+        const tabs = document.querySelectorAll(".tab-content");
+        const btns = document.querySelectorAll(".tab-btn");
+
+        tabs.forEach((tab) => tab.classList.remove("active"));
+        btns.forEach((btn) => btn.classList.remove("active"));
+
+        document.getElementById(tabName).classList.add("active");
+        event.target.closest(".tab-btn").classList.add("active");
+      }
+
+      // Toggle password visibility
+      function togglePassword(inputId) {
+        const input = document.getElementById(inputId);
+        const icon = document.getElementById("toggle-" + inputId);
+
+        if (input.type === "password") {
+          input.type = "text";
+          icon.classList.remove("fa-eye");
+          icon.classList.add("fa-eye-slash");
+        } else {
+          input.type = "password";
+          icon.classList.remove("fa-eye-slash");
+          icon.classList.add("fa-eye");
+        }
+      }
+
+      // Clear error messages
+      function clearError(inputId, errorId) {
+        document.getElementById(inputId).classList.remove("error");
+        document.getElementById(errorId).classList.remove("show");
+      }
+
+      // Show error message
+      function showError(inputId, errorId, message) {
+        document.getElementById(inputId).classList.add("error");
+        document.getElementById(errorId).textContent = message;
+        document.getElementById(errorId).classList.add("show");
+      }
+
+      // Validate email
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      // Handle login
+      function handleLogin() {
+        clearError("login-email", "login-email-error");
+        clearError("login-pass", "login-pass-error");
+
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-pass").value;
+
+        let hasError = false;
+
+        if (!email) {
+          showError(
+            "login-email",
+            "login-email-error",
+            "Vui lòng nhập email hoặc tên đăng nhập",
+          );
+          hasError = true;
+        }
+
+        if (!password) {
+          showError("login-pass", "login-pass-error", "Vui lòng nhập mật khẩu");
+          hasError = true;
+        }
+
+        if (hasError) return;
+
+        const users = JSON.parse(localStorage.getItem("myUsers")) || [];
+        const user = users.find(
+          (u) =>
+            (u.email === email || u.username === email) &&
+            u.password === password,
+        );
+
+        if (user) {
+          document.getElementById("login-success").classList.add("show");
+          localStorage.setItem("currentUser", user.username);
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 1500);
+        } else {
+          showError(
+            "login-pass",
+            "login-pass-error",
+            "Email/tên đăng nhập hoặc mật khẩu không chính xác",
+          );
+        }
+      }
+
+      // Handle register
+      function handleRegister() {
+        clearError("reg-name", "reg-name-error");
+        clearError("reg-email", "reg-email-error");
+        clearError("reg-phone", "reg-phone-error");
+        clearError("reg-username", "reg-username-error");
+        clearError("reg-pass", "reg-pass-error");
+        clearError("reg-confirm", "reg-confirm-error");
+
+        const name = document.getElementById("reg-name").value.trim();
+        const email = document.getElementById("reg-email").value.trim();
+        const phone = document.getElementById("reg-phone").value.trim();
+        const username = document.getElementById("reg-username").value.trim();
+        const password = document.getElementById("reg-pass").value;
+        const confirm = document.getElementById("reg-confirm").value;
+        const terms = document.getElementById("reg-terms").checked;
+
+        let hasError = false;
+
+        if (!name || name.length < 3) {
+          showError(
+            "reg-name",
+            "reg-name-error",
+            "Vui lòng nhập họ tên (tối thiểu 3 ký tự)",
+          );
+          hasError = true;
+        }
+
+        if (!email || !isValidEmail(email)) {
+          showError(
+            "reg-email",
+            "reg-email-error",
+            "Vui lòng nhập email hợp lệ",
+          );
+          hasError = true;
+        }
+
+        if (!phone || phone.length < 10) {
+          showError(
+            "reg-phone",
+            "reg-phone-error",
+            "Vui lòng nhập số điện thoại hợp lệ",
+          );
+          hasError = true;
+        }
+
+        if (!username || username.length < 6) {
+          showError(
+            "reg-username",
+            "reg-username-error",
+            "Tên đăng nhập tối thiểu 6 ký tự",
+          );
+          hasError = true;
+        }
+
+        if (!password || password.length < 8) {
+          showError("reg-pass", "reg-pass-error", "Mật khẩu tối thiểu 8 ký tự");
+          hasError = true;
+        }
+
+        if (password !== confirm) {
+          showError("reg-confirm", "reg-confirm-error", "Mật khẩu không khớp");
+          hasError = true;
+        }
+
+        if (!terms) {
+          alert("Vui lòng đồng ý với điều khoản dịch vụ");
+          hasError = true;
+        }
+
+        if (hasError) return;
+
+        const users = JSON.parse(localStorage.getItem("myUsers")) || [];
+        if (users.some((u) => u.email === email || u.username === username)) {
+          showError(
+            "reg-email",
+            "reg-email-error",
+            "Email hoặc tên đăng nhập đã tồn tại",
+          );
+          return;
+        }
+
+        users.push({ name, email, phone, username, password });
+        localStorage.setItem("myUsers", JSON.stringify(users));
+
+        document.getElementById("register-success").classList.add("show");
+        setTimeout(() => {
+          document.getElementById("register").classList.remove("active");
+          document.getElementById("login").classList.add("active");
+          document.querySelectorAll(".tab-btn")[0].classList.add("active");
+          document.querySelectorAll(".tab-btn")[1].classList.remove("active");
+          document.getElementById("login-email").value = username;
+        }, 1500);
+      }
+
+      // Social login
+      function socialLogin(provider) {
+        alert("Tính năng đăng nhập bằng " + provider + " sẽ sớm có sẵn!");
+      }
+    </script>
+
+    <!-- Footer -->
+    <footer
+      style="
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        color: #fff;
+        padding: 20px 0 15px;
+        margin: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        width: 100%;
+        box-sizing: border-box;
+      "
+    >
+      <div style="max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+        <div class="row g-2 mb-2">
+          <!-- Về TravelGo -->
+          <div class="col-md-3">
+            <h6 class="fw-bold mb-2" style="color: #00d4ff; font-size: 0.95rem">
+              <i class="fas fa-plane"></i> TravelGo
+            </h6>
+            <p
+              style="
+                font-size: 0.85rem;
+                line-height: 1.6;
+                color: #bbb;
+                margin-bottom: 8px;
+              "
+            >
+              Nền tảng đặt tour, vé máy bay và khách sạn uy tín hàng đầu Việt
+              Nam. Hơn 10 năm phục vụ hành khách.
+            </p>
+            <div style="display: flex; gap: 12px; margin-top: 8px">
+              <a
+                href="#"
+                style="color: #00d4ff; font-size: 1rem; transition: 0.3s"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a
+                href="#"
+                style="color: #00d4ff; font-size: 1rem; transition: 0.3s"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a
+                href="#"
+                style="color: #00d4ff; font-size: 1rem; transition: 0.3s"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a
+                href="#"
+                style="color: #00d4ff; font-size: 1rem; transition: 0.3s"
+                ><i class="fab fa-youtube"></i
+              ></a>
+            </div>
+          </div>
+
+          <!-- Dịch vụ -->
+          <div class="col-md-3">
+            <h6 class="fw-bold mb-2" style="color: #00d4ff; font-size: 0.95rem">
+              DỊCH VỤ
+            </h6>
+            <ul style="list-style: none; padding: 0; font-size: 0.85rem">
+              <li style="margin-bottom: 6px">
+                <a
+                  href="tour.html"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Đặt Tour</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a
+                  href="vemaybay.html"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Vé Máy Bay</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a
+                  href="ks.html"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Khách Sạn</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a
+                  href="#"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Combo Du Lịch</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Hỗ trợ -->
+          <div class="col-md-3">
+            <h6 class="fw-bold mb-2" style="color: #00d4ff; font-size: 0.95rem">
+              HỖ TRỢ
+            </h6>
+            <ul style="list-style: none; padding: 0; font-size: 0.85rem">
+              <li style="margin-bottom: 6px">
+                <a
+                  href="#"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Liên hệ</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a
+                  href="#"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Câu hỏi thường gặp</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a
+                  href="#"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Chính sách bảo mật</a
+                >
+              </li>
+              <li style="margin-bottom: 10px">
+                <a
+                  href="#"
+                  style="color: #bbb; text-decoration: none; transition: 0.3s"
+                  >Điều khoản sử dụng</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Liên hệ -->
+          <div class="col-md-3">
+            <h6 class="fw-bold mb-2" style="color: #00d4ff; font-size: 0.95rem">
+              LIÊN HỆ
+            </h6>
+            <p style="font-size: 0.85rem; color: #bbb; margin-bottom: 6px">
+              <i
+                class="fas fa-phone"
+                style="color: #00d4ff; margin-right: 6px"
+              ></i>
+              1900 8888
+            </p>
+            <p style="font-size: 0.85rem; color: #bbb; margin-bottom: 6px">
+              <i
+                class="fas fa-envelope"
+                style="color: #00d4ff; margin-right: 6px"
+              ></i>
+              info@travelgo.vn
+            </p>
+            <p style="font-size: 0.85rem; color: #bbb; margin-bottom: 0">
+              <i
+                class="fas fa-map-marker-alt"
+                style="color: #00d4ff; margin-right: 6px"
+              ></i>
+              TP.HCM, Việt Nam
+            </p>
+          </div>
+        </div>
+
+        <hr style="border-color: rgba(255, 255, 255, 0.1); margin: 12px 0" />
+
+        <!-- Bottom Footer -->
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-top: 12px;
+            font-size: 0.8rem;
+            color: #999;
+          "
+        >
+          <p style="margin: 0">© 2024 TravelGo. All rights reserved.</p>
+          <p style="margin: 0">
+            Made with <i class="fas fa-heart" style="color: #ff6b6b"></i> by
+            Hồng Ánh
+          </p>
+        </div>
+      </div>
+    </footer>
+    // Import the functions you need from the SDKs you need
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+      import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-analytics.js";
+      // TODO: Add SDKs for Firebase products that you want to use
+      // https://firebase.google.com/docs/web/setup#available-libraries
+    
+      // Your web app's Firebase configuration
+      // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+      const firebaseConfig = {
+        apiKey: "AIzaSyD8ApKeYW7kRUrC7dpr5ejqGww54naYdic",
+        authDomain: "honganh-5aa69.firebaseapp.com",
+        projectId: "honganh-5aa69",
+        storageBucket: "honganh-5aa69.firebasestorage.app",
+        messagingSenderId: "574884773798",
+        appId: "1:574884773798:web:b1bad187bd98c9aabd1967",
+        measurementId: "G-VM84CCQ448"
+      };
+    
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+      const analytics = getAnalytics(app);
+  </body>
+</html>
